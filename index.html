@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manhattan RIP X - The First Native macOS DTF RIP Software</title>
+<meta name="description" content="Manhattan RIP X is the first native macOS RIP software for Epson ET-8550 & ET-15000 DTF printing. Finally, professional DTF on Mac. Free trial available.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0f;color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:rgba(10,10,15,0.95);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.08)}
+.logo{font-size:22px;font-weight:800;background:linear-gradient(135deg,#6c63ff,#ff6584);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-cta{background:linear-gradient(135deg,#6c63ff,#ff6584);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+.hero{text-align:center;padding:100px 20px 80px;background:radial-gradient(ellipse at top,#1a1040 0%,#0a0a0f 70%)}
+.badge{display:inline-block;background:rgba(108,99,255,0.15);border:1px solid rgba(108,99,255,0.4);color:#a89cff;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:24px}
+h1{font-size:clamp(36px,6vw,72px);font-weight:900;line-height:1.1;margin-bottom:24px;max-width:900px;margin-left:auto;margin-right:auto}
+.gradient-text{background:linear-gradient(135deg,#6c63ff,#ff6584);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:20px;color:rgba(255,255,255,0.65);max-width:600px;margin:0 auto 48px;line-height:1.6}
+.btn-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#6c63ff,#ff6584);color:#fff;padding:16px 36px;border-radius:10px;text-decoration:none;font-weight:800;font-size:18px;transition:transform 0.2s,box-shadow 0.2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(108,99,255,0.5)}
+.btn-secondary{background:rgba(255,255,255,0.08);color:#fff;padding:16px 36px;border-radius:10px;text-decoration:none;font-weight:700;font-size:18px;border:1px solid rgba(255,255,255,0.15)}
+.social-proof{color:rgba(255,255,255,0.4);font-size:14px;margin-top:32px}
+.features{padding:80px 20px;max-width:1100px;margin:0 auto}
+.section-label{text-align:center;color:#a89cff;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+h2{text-align:center;font-size:clamp(28px,4vw,48px);font-weight:900;margin-bottom:60px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:36px;transition:border-color 0.2s}
+.card:hover{border-color:rgba(108,99,255,0.4)}
+.card-icon{font-size:36px;margin-bottom:16px}
+.card h3{font-size:20px;font-weight:800;margin-bottom:12px}
+.card p{color:rgba(255,255,255,0.6);line-height:1.6}
+.comparison{background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.06);padding:80px 20px}
+.comp-inner{max-width:800px;margin:0 auto}
+.comp-table{width:100%;border-collapse:collapse;margin-top:40px}
+.comp-table th{padding:16px;text-align:left;color:rgba(255,255,255,0.5);font-size:14px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.comp-table td{padding:16px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.comp-table tr:hover td{background:rgba(255,255,255,0.02)}
+.yes{color:#4ade80;font-weight:700}
+.no{color:#f87171}
+.highlight-col{background:rgba(108,99,255,0.08);border-left:2px solid #6c63ff;border-right:2px solid #6c63ff}
+.pricing{padding:80px 20px;max-width:1000px;margin:0 auto}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:48px}
+.price-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:40px;text-align:center}
+.price-card.featured{background:linear-gradient(135deg,rgba(108,99,255,0.15),rgba(255,101,132,0.1));border-color:#6c63ff;position:relative}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#6c63ff,#ff6584);color:#fff;padding:4px 16px;border-radius:20px;font-size:12px;font-weight:700}
+.price-name{font-size:18px;font-weight:800;margin-bottom:8px}
+.price-amount{font-size:48px;font-weight:900;margin:16px 0 4px}
+.price-period{color:rgba(255,255,255,0.4);font-size:14px;margin-bottom:24px}
+.price-features{text-align:left;margin-bottom:32px}
+.price-features li{list-style:none;padding:8px 0;color:rgba(255,255,255,0.7);border-bottom:1px solid rgba(255,255,255,0.05)}
+.price-features li:before{content:'✓ ';color:#4ade80;font-weight:700}
+.btn-buy{display:block;background:linear-gradient(135deg,#6c63ff,#ff6584);color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:800;font-size:16px;transition:transform 0.2s}
+.btn-buy:hover{transform:translateY(-2px)}
+.btn-buy.outline{background:transparent;border:1px solid rgba(255,255,255,0.2)}
+.faq{background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.06);padding:80px 20px}
+.faq-inner{max-width:700px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(255,255,255,0.08);padding:24px 0}
+.faq-item h4{font-size:18px;font-weight:700;margin-bottom:12px;color:#e2e8f0}
+.faq-item p{color:rgba(255,255,255,0.6);line-height:1.6}
+.cta-section{padding:100px 20px;text-align:center;background:radial-gradient(ellipse at center,#1a1040 0%,#0a0a0f 70%)}
+.cta-section h2{font-size:clamp(28px,4vw,52px);font-weight:900;margin-bottom:24px}
+.footer{padding:40px 60px;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.footer p{color:rgba(255,255,255,0.3);font-size:14px}
+.footer a{color:rgba(255,255,255,0.5);text-decoration:none;margin-left:24px;font-size:14px}
+.footer a:hover{color:#fff}
+@media(max-width:600px){.nav{padding:16px 20px}.footer{padding:32px 20px;flex-direction:column;gap:16px;text-align:center}.footer a{margin:0 12px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="logo">Manhattan RIP X</div>
+  <a href="https://manhattanviral.lemonsqueezy.com" class="nav-cta">Start Free Trial</a>
+</nav>
+
+<section class="hero">
+  <div class="badge">🖨️ Now Available — macOS Native</div>
+  <h1>Finally. <span class="gradient-text">DTF Printing on Mac.</span></h1>
+  <p class="hero-sub">The first professional RIP software built natively for macOS. Full color management, ICC profiles, and white ink control for Epson ET-8550 & ET-15000.</p>
+  <div class="btn-group">
+    <a href="https://manhattanviral.lemonsqueezy.com" class="btn-primary">Start Free Trial</a>
+    <a href="#pricing" class="btn-secondary">View Pricing</a>
+  </div>
+  <p class="social-proof">No credit card required &nbsp;·&nbsp; macOS 12+ &nbsp;·&nbsp; Works with Epson ET-8550 & ET-15000</p>
+</section>
+
+<section class="features">
+  <p class="section-label">Why Manhattan RIP X</p>
+  <h2>Everything you need.<br><span class="gradient-text">Nothing you don't.</span></h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon">🍎</div>
+      <h3>100% Native macOS</h3>
+      <p>No Boot Camp. No Windows VM. No workarounds. Runs natively on Apple Silicon and Intel Macs.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h3>Professional Color Management</h3>
+      <p>Full ICC profile support, CMYK+W ink channel control, and soft-proofing for accurate DTF output every time.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Blazing Fast RIP Engine</h3>
+      <p>Hardware-accelerated processing. Queue 100+ jobs without slowdowns. Print more, wait less.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🖨️</div>
+      <h3>Epson ET-8550 & ET-15000</h3>
+      <p>Deep integration with Epson EcoTank DTF printers. Optimized driver settings for maximum print quality.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📐</div>
+      <h3>Smart Nesting & Tiling</h3>
+      <p>Automatically nest designs to minimize film waste. Tile large prints across multiple sheets effortlessly.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>License Key Protected</h3>
+      <p>Per-seat licensing with offline activation. Your license, your machine, no subscriptions required for lifetime plans.</p>
+    </div>
+  </div>
+</section>
+
+<section class="comparison">
+  <div class="comp-inner">
+    <p class="section-label">Comparison</p>
+    <h2>vs. CadLink Digital Factory</h2>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="highlight-col">Manhattan RIP X</th>
+          <th>CadLink v12</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Native macOS</td><td class="yes highlight-col">✓ Yes</td><td class="no">✗ No</td></tr>
+        <tr><td>Apple Silicon (M1/M2/M3)</td><td class="yes highlight-col">✓ Native</td><td class="no">✗ Emulated/None</td></tr>
+        <tr><td>Epson ET-8550 Support</td><td class="yes highlight-col">✓ Yes</td><td class="no">✗ Limited</td></tr>
+        <tr><td>Free Trial</td><td class="yes highlight-col">✓ Yes</td><td class="no">✗ No</td></tr>
+        <tr><td>Lifetime License Option</td><td class="yes highlight-col">✓ $349</td><td class="no">✗ Subscription Only</td></tr>
+        <tr><td>Price (Annual)</td><td class="yes highlight-col">✓ $199/yr</td><td class="no">$800+/yr</td></tr>
+        <tr><td>ICC Profile Management</td><td class="yes highlight-col">✓ Yes</td><td class="yes">✓ Yes</td></tr>
+        <tr><td>White Ink Control</td><td class="yes highlight-col">✓ Yes</td><td class="yes">✓ Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <p class="section-label">Pricing</p>
+  <h2>Simple, transparent pricing.</h2>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-name">Free Trial</div>
+      <div class="price-amount">$0</div>
+      <div class="price-period">No credit card required</div>
+      <ul class="price-features">
+        <li>Full feature access</li>
+        <li>14-day trial</li>
+        <li>ET-8550 & ET-15000</li>
+        <li>Email support</li>
+      </ul>
+      <a href="https://manhattanviral.lemonsqueezy.com" class="btn-buy outline">Download Free</a>
+    </div>
+    <div class="price-card featured">
+      <div class="popular-badge">MOST POPULAR</div>
+      <div class="price-name">Pro</div>
+      <div class="price-amount">$199</div>
+      <div class="price-period">per year &nbsp;·&nbsp; or $349 lifetime</div>
+      <ul class="price-features">
+        <li>Everything in Free</li>
+        <li>Unlimited print jobs</li>
+        <li>ICC profile management</li>
+        <li>Smart nesting & tiling</li>
+        <li>Priority support</li>
+        <li>All future updates</li>
+      </ul>
+      <a href="https://manhattanviral.lemonsqueezy.com" class="btn-buy">Get Pro</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Studio</div>
+      <div class="price-amount">$399</div>
+      <div class="price-period">per year</div>
+      <ul class="price-features">
+        <li>Everything in Pro</li>
+        <li>Up to 5 seats</li>
+        <li>Team license management</li>
+        <li>Advanced color tools</li>
+        <li>Dedicated support</li>
+        <li>Custom ICC profiles</li>
+      </ul>
+      <a href="https://manhattanviral.lemonsqueezy.com" class="btn-buy outline">Get Studio</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="faq-inner">
+    <p class="section-label">FAQ</p>
+    <h2 style="text-align:center;margin-bottom:48px">Common questions</h2>
+    <div class="faq-item">
+      <h4>Which Mac models are supported?</h4>
+      <p>Manhattan RIP X runs on macOS 12 Monterey and later, including all Apple Silicon Macs (M1, M2, M3) and Intel Macs from 2017+.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Which printers does it support?</h4>
+      <p>Currently supports the Epson EcoTank ET-8550 and ET-15000 configured for DTF printing. More printer models are coming soon.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Is this really better than CadLink on Mac?</h4>
+      <p>CadLink Digital Factory v12 does not run natively on macOS. Manhattan RIP X was built from the ground up for Mac, giving you a seamless, fast, and stable DTF workflow without any virtualization.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What happens after the free trial?</h4>
+      <p>After 14 days, you can choose a Pro or Studio plan. Your designs and settings are always saved.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Do you offer refunds?</h4>
+      <p>Because you can test everything for free before purchasing, we do not offer refunds after a license is activated. Please use the trial to make sure it fits your needs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to print on Mac?<br><span class="gradient-text">Start free today.</span></h2>
+  <p style="color:rgba(255,255,255,0.5);margin-bottom:40px;font-size:18px">Join DTF printers who ditched Windows for good.</p>
+  <a href="https://manhattanviral.lemonsqueezy.com" class="btn-primary" style="display:inline-block">Download Free Trial</a>
+</section>
+
+<footer class="footer">
+  <p>© 2025 Manhattan Viral · Manhattan RIP X</p>
+  <div>
+    <a href="mailto:support@manhattanviral.com">Support</a>
+    <a href="https://manhattanviral.lemonsqueezy.com">Buy Now</a>
+    <a href="https://github.com/manhattanviral-droid/manhattanripx">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
